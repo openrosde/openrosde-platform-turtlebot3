@@ -71,7 +71,7 @@ Update the platform with `git -C extensions/openrosde-platform-turtlebot3 pull`,
 | `env/turtlebot3-ros2.env`                           | Default setup of the platform on ROS 2, which sets `OPENROSDE_ROS_VERSION=2` and `OPENROSDE_ROS_DISTRO=lyrical`.                                                                                                                 |
 | `docker/turtlebot3-ros2-devel/Dockerfile`           | Platform image `turtlebot3-ros2-devel`, built on the image `openrosde-base-ros2` of the core.                                                                                                                                    |
 | `docker/docker-compose-turtlebot3-ros2.yaml`        | Docker Compose overlay of the platform on ROS 2.                                                                                                                                                                                 |
-| `ros2/turtlebot3_colcon_ws/`                        | Colcon workspace with `openrosde_turtlebot3_launch` and the Git submodule `turtlebot3` of ROBOTIS, pinned at `2.3.7`.                                                                                                            |
+| `ros2/turtlebot3_colcon_ws/`                        | Colcon workspace with `openrosde_turtlebot3_launch`, `openrosde_turtlebot3_behaviors`, and the Git submodule `turtlebot3` of ROBOTIS, pinned at `2.3.7`.                                                                         |
 | `patches/ros2/turtlebot3_colcon_ws/src/turtlebot3/` | Patch that builds `turtlebot3_node` on ROS 2 Lyrical.                                                                                                                                                                            |
 | `tmux/turtlebot3-ros2.panes`                        | Panes of the `tmux` sessions of the platform on ROS 2.                                                                                                                                                                           |
 | `scripts/turtlebot3-ros2/`                          | Bringup of the robot on ROS 2 over SSH and shell configuration of the container.                                                                                                                                                 |
@@ -87,16 +87,17 @@ The layout is the one of the core, which the [Extensions](https://github.com/ope
 
 ## 📖 Documentation
 
-| Document                                                                                                      | Description                                                                               |
-| ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [Robot Platforms / TurtleBot3](docs/robot-platforms/turtlebot3-ros1.md)                                       | Robotis TurtleBot3 (Waffle Pi) configuration, simulation, and operation                   |
-| [Robot Platforms / TurtleBot3 on ROS 2](docs/robot-platforms/turtlebot3-ros2.md)                              | Robotis TurtleBot3 (Waffle Pi) on ROS 2 Lyrical: packages, simulation, real robot, and CI |
-| [`openrosde_turtlebot3_launch`](ros1/turtlebot3_catkin_ws/src/openrosde_turtlebot3_launch/README.md)          | Launch files of the platform on ROS 1                                                     |
-| [`openrosde_turtlebot3_behaviors`](ros1/turtlebot3_catkin_ws/src/openrosde_turtlebot3_behaviors/README.md)    | FlexBE behaviors of the platform on ROS 1                                                 |
-| [`openrosde_turtlebot3_launch` on ROS 2](ros2/turtlebot3_colcon_ws/src/openrosde_turtlebot3_launch/README.md) | Launch files of the platform on ROS 2                                                     |
-| [ROS 2](https://github.com/openrosde/openrosde/blob/dev/docs/ros2.md)                                         | How OpenRoSDE runs a platform on ROS 2 beside those on ROS 1                              |
-| [Basic Usage](https://github.com/openrosde/openrosde/blob/dev/docs/basic-usage.md)                            | Full setup guide of the core of OpenRoSDE                                                 |
-| [Extensions](https://github.com/openrosde/openrosde/blob/dev/docs/extensions.md)                              | How OpenRoSDE finds the files of a cloned extension and tests it                          |
+| Document                                                                                                            | Description                                                                               |
+| ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [Robot Platforms / TurtleBot3](docs/robot-platforms/turtlebot3-ros1.md)                                             | Robotis TurtleBot3 (Waffle Pi) configuration, simulation, and operation                   |
+| [Robot Platforms / TurtleBot3 on ROS 2](docs/robot-platforms/turtlebot3-ros2.md)                                    | Robotis TurtleBot3 (Waffle Pi) on ROS 2 Lyrical: packages, simulation, real robot, and CI |
+| [`openrosde_turtlebot3_launch`](ros1/turtlebot3_catkin_ws/src/openrosde_turtlebot3_launch/README.md)                | Launch files of the platform on ROS 1                                                     |
+| [`openrosde_turtlebot3_behaviors`](ros1/turtlebot3_catkin_ws/src/openrosde_turtlebot3_behaviors/README.md)          | FlexBE behaviors of the platform on ROS 1                                                 |
+| [`openrosde_turtlebot3_launch` on ROS 2](ros2/turtlebot3_colcon_ws/src/openrosde_turtlebot3_launch/README.md)       | Launch files of the platform on ROS 2                                                     |
+| [`openrosde_turtlebot3_behaviors` on ROS 2](ros2/turtlebot3_colcon_ws/src/openrosde_turtlebot3_behaviors/README.md) | FlexBE behaviors of the platform on ROS 2                                                 |
+| [ROS 2](https://github.com/openrosde/openrosde/blob/dev/docs/ros2.md)                                               | How OpenRoSDE runs a platform on ROS 2 beside those on ROS 1                              |
+| [Basic Usage](https://github.com/openrosde/openrosde/blob/dev/docs/basic-usage.md)                                  | Full setup guide of the core of OpenRoSDE                                                 |
+| [Extensions](https://github.com/openrosde/openrosde/blob/dev/docs/extensions.md)                                    | How OpenRoSDE finds the files of a cloned extension and tests it                          |
 
 ## 🧪 Continuous Integration
 

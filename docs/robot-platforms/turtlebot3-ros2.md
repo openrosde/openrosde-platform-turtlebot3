@@ -24,7 +24,7 @@ It also sets `OPENROSDE_ROS2_DOMAIN_ID=30`, the domain that the TurtleBot3 manua
 | Item | Value |
 | --- | --- |
 | Image | `turtlebot3-ros2-devel`, built from `docker/turtlebot3-ros2-devel/Dockerfile` on `openrosde-base-ros2` |
-| Workspace | `ros2/turtlebot3_colcon_ws/`, with `openrosde_turtlebot3_launch` and the Git submodule `turtlebot3` of ROBOTIS |
+| Workspace | `ros2/turtlebot3_colcon_ws/`, with `openrosde_turtlebot3_launch`, `openrosde_turtlebot3_behaviors`, and the Git submodule `turtlebot3` of ROBOTIS |
 | Launch package | `openrosde_turtlebot3_launch`, which `scripts/turtlebot3-ros2/initialize-bash-shell.bash` names |
 | Model | `TURTLEBOT3_MODEL=waffle_pi` and `LDS_MODEL=LDS-01`, set by the same script |
 | Panes | `tmux/turtlebot3-ros2.panes`, in the layouts `default-gazebo` and `default-realworld` |
@@ -55,6 +55,18 @@ bash ./RUN-TMUX-SESSION.bash #[docker-project] default-gazebo
 The panes of the core on ROS 2 add the rqt suite, `rosbridge` with the file service of the robot model on port `9090`, and the user example.
 Nav2 waits for an initial pose before it plans, so give it with the tool `2D Pose Estimate` of RViz at the position of the robot, as the manual of ROBOTIS describes, while SLAM Toolbox maps from the start.
 Drive the robot with `ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true` in a shell of the container, since the TurtleBot3 reads a `geometry_msgs/msg/TwistStamped` on `/cmd_vel`.
+
+## 🧪 FlexBE Behavior
+
+The `openrosde_turtlebot3_flexbe_behaviors` package provides an example behavior that loops navigation between two waypoints of the world of the simulation using `NavigateToPoseState` of `openrosde_flexbe_states` of the core and `WaitState`.
+
+To start the FlexBE behavior engine and WebUI:
+
+```shell
+ros2 launch openrosde_launch flexbe_webui_default.launch.xml
+```
+
+Start the simulation and Nav2, and give the initial pose, then load the `TurtleBot3 Example Behavior` behavior in the WebUI and start it.
 
 ## 🤖 Real Robot
 
