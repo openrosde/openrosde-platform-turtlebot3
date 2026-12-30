@@ -50,11 +50,12 @@ Open the `tmux` session of the simulation, whose panes start these launch files,
 bash ./RUN-TMUX-SESSION.bash "${USER}" default-gazebo
 ```
 
-Press `l` in each pane, which keeps the simulation on this machine, away from a real robot on the network.
+Press `l` in the panes of the bringup and of RViz, which keeps the simulation on this machine, away from a real robot on the network.
+Then press `l` in the pane of the navigation or in the one of the mapping, and never in both, since each publishes a map of its own on `/map`, and Nav2 then refuses its goals.
 
 | Launch File | Description |
 | --- | --- |
-| `turtlebot3_bringup_default_gazebo.launch.py` | The TurtleBot3 in its world of Gazebo, with the bridge of `ros_gz` and `robot_state_publisher`, and `gui:=false` for the server alone with headless rendering |
+| `turtlebot3_bringup_default_gazebo.launch.py` | The TurtleBot3 in its world of Gazebo, with the bridge of `ros_gz` and `robot_state_publisher`, and the server alone with headless rendering with `gui:=false` or without a screen |
 | `turtlebot3_rviz_default_gazebo.launch.xml` | RViz with the layout of the navigation, on the clock of the simulation |
 | `turtlebot3_navigation_default_gazebo.launch.xml` | Nav2 with the map of the world and the parameters of the model, without the RViz of the upstream launch file |
 | `turtlebot3_mapping_default.launch.xml use_sim_time:=true` | SLAM Toolbox on the clock of the simulation |
