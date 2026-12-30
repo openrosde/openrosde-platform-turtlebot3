@@ -101,6 +101,6 @@ Start the simulation and Nav2, and give the initial pose, then load the `TurtleB
 
 ## 🧪 Continuous Integration
 
-- The CI of the core builds `turtlebot3-ros2-devel` on the base image of ROS 2 and tests the setup `turtlebot3-ros2`: it builds the colcon workspace, checks the robot model through `rosbridge`, and loads every launch entry point of the panes with `ros2 launch --show-args`.
+- The CI of the core builds `turtlebot3-ros2-devel` on the base image of ROS 2 and tests the setup `turtlebot3-ros2`: it builds the colcon workspace, checks the robot model through `rosbridge`, and resolves every launch entry point of the panes, with the files that it includes and the programs that it runs.
 - `ci/check-in-container.bash` then runs `ci/check-rosbridge.bash` for this platform alone, in the container with no network: it starts `ci/turtlebot3_rosbridge_check.launch.xml`, the TurtleBot3 in Gazebo without a window and `rosbridge`, and `ci/check-rosbridge.py` checks `/clock`, `/joint_states`, `/tf`, `/tf_static`, `/scan`, `/odom`, and `robot_description`, fetches every mesh of the description and its GLB through `/file_server/get_file`, and drives the simulated robot until `/odom` shows it moved, then stops it.
 - `waffle_base.stl` of `turtlebot3_description`, the base of the Waffle, gives a GLB above `max_file_size`, which the robot model check reports, since it lies in the Git submodule, while the Waffle Pi of this platform uses `waffle_pi_base.stl`.
