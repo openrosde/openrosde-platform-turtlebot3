@@ -60,7 +60,7 @@ Drive the robot with `ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros
 
 > [!WARNING]
 > The robot side of ROS 2 has not run on a real TurtleBot3 yet.
-> A TurtleBot3 set up as [turtlebot3.md](turtlebot3-ros1.md) describes runs ROS Kinetic, so it needs a computer set up with ROS 2 as the manual of ROBOTIS describes before this platform can reach it.
+> A TurtleBot3 set up as [turtlebot3-ros1.md](turtlebot3-ros1.md) describes runs ROS Kinetic, so it needs a computer set up with ROS 2 as the manual of ROBOTIS describes before this platform can reach it.
 
 1. Set up the computer of the robot with ROS 2 and the workspace `~/turtlebot3_ws`, with the user `ubuntu`, as the SBC setup of the manual describes: [https://emanual.robotis.com/docs/en/platform/turtlebot3/sbc_setup/](https://emanual.robotis.com/docs/en/platform/turtlebot3/sbc_setup/).
 2. Set `OPENROSDE_ROS_REMOTE_HOSTNAME` to the host name of the robot in `.env.custom`, so that the discovery of ROS 2 reaches it as a static peer, and keep the domain of the robot in `OPENROSDE_ROS2_DOMAIN_ID`.
