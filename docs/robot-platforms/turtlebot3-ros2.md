@@ -44,7 +44,7 @@ It also sets `OPENROSDE_ROS2_DOMAIN_ID=30`, the domain that the TurtleBot3 manua
 Open the `tmux` session of the simulation, whose panes start these launch files, each after a key press:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-gazebo
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-gazebo
 ```
 
 | Launch File | Description |
@@ -87,7 +87,7 @@ Start the simulation and Nav2, and give the initial pose, then load the `TurtleB
 4. Open the `tmux` session of the real robot, with RViz and the mapping:
 
     ```shell
-    bash ./RUN-TMUX-SESSION.bash #[docker-project] default-realworld
+    bash ./RUN-TMUX-SESSION.bash "${USER}" default-realworld
     ```
 
 > [!IMPORTANT]

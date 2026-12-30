@@ -34,8 +34,8 @@ bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3-ros1
 
 ## 🌐 Network Configuration
 
-This project is configured to use up to 3 Robotis TurtleBot3 (Waffle Pi) robots simultaneously.
-The robots use mDNS host names for network discovery.
+This platform reaches one Robotis TurtleBot3 (Waffle Pi), at `turtlebot3.local`.
+The robot uses an mDNS host name for network discovery.
 
 | Device | Host Name | Default Credentials |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ ssh pi@turtlebot3.local
 - Turn on the Robotis OpenCR board by pressing the power switch.
   The Raspberry Pi will boot automatically.
 - Wait for the Raspberry Pi to fully boot (approximately 30 seconds).
-  It will automatically connect to known Wi-Fi networks and start the ROS nodes.
+  It will automatically connect to known Wi-Fi networks.
 
 ## 🛠️ Robot Setup
 
@@ -176,7 +176,7 @@ These configurations are only necessary for a new robot or after a factory reset
 
 ## 📡 ROS Communication
 
-You can bring up the Robotis TurtleBot3 (Waffle Pi) robots by executing the following script on the Ubuntu development machine:
+You can bring up the Robotis TurtleBot3 (Waffle Pi) by executing the following script on the Ubuntu development machine:
 
 ```shell
 bash ./BRINGUP-ROS-ROBOT.bash <rosmaster-hostname> #[docker-project]
