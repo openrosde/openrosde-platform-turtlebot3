@@ -62,6 +62,7 @@ Then press `l` in the pane of the navigation or in the one of the mapping, and n
 
 The panes of the core on ROS 2 add the rqt suite, `rosbridge` with the file service of the robot model on port `9090`, and the user example.
 Nav2 waits for an initial pose before it plans, so give it with the tool `2D Pose Estimate` of RViz at the position of the robot, as the manual of ROBOTIS describes, while SLAM Toolbox maps from the start.
+Keep the targets of Nav2 away from walls and pillars, since the parameters of ROBOTIS give the Waffle Pi a `robot_radius` of 15 cm, while the collision box of its model reaches 24 cm from `base_link` at the rear corners, which can hit an obstacle as the robot turns.
 Drive the robot with `ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true` in a shell of the container, since the TurtleBot3 reads a `geometry_msgs/msg/TwistStamped` on `/cmd_vel`.
 
 ## 🧪 FlexBE Behavior

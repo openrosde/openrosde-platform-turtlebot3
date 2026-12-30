@@ -179,6 +179,8 @@ These configurations are only necessary for a new robot or after a factory reset
 > [!WARNING]
 > The bringup starts the driver of the wheels on the robot, which then follows every velocity command, so put the robot on the floor and stay beside it.
 
+Set `OPENROSDE_ROS1_CLIENT_IP` in `.env.custom` to the IP address of the Ubuntu development machine on the network of the robot, and keep `OPENROSDE_ROS_REMOTE_HOSTNAME=localhost`.
+Without it, the nodes of the Docker container announce the address of `docker0`, which the robot cannot reach, so the robot shows in RViz but receives no velocity command.
 The nodes of the robot need the ROS master, which runs on the Ubuntu development machine, so start it first, such as with `roscore` in the Docker container.
 You can then bring up the Robotis TurtleBot3 (Waffle Pi) by executing the following script on the Ubuntu development machine, with its host name as in `ROS_MASTER_URI` above:
 
@@ -199,6 +201,8 @@ To start the navigation stack:
 ```shell
 roslaunch openrosde_turtlebot3_launch turtlebot3_navigation_default_gazebo.launch
 ```
+
+Start the navigation or the mapping, and never both, since each publishes a map of its own on `/map` and a transform of its own from `map` to `odom`.
 
 ### 🗺️ Mapping
 
