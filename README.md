@@ -44,15 +44,20 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
     bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3-ros1
     ```
 
-4. Pull or build the Docker images, then run the container and build the Catkin workspaces, or the colcon workspaces on ROS 2:
+4. Pull or build the Docker images, then run the container:
 
     ```shell
     bash ./BUILD-DOCKER-IMAGE.bash
     bash ./RUN-DOCKER-CONTAINER.bash
+    ```
+
+5. Inside the container, build the Catkin workspaces, or the colcon workspaces on ROS 2:
+
+    ```shell
     openrosde-initialize-new-container
     ```
 
-5. Exit the container (`Ctrl+d`) and open the `tmux` session of the platform:
+6. Exit the container (`Ctrl+d`) and open the `tmux` session of the platform:
 
     ```shell
     bash ./RUN-TMUX-SESSION.bash
