@@ -50,6 +50,8 @@ Open the `tmux` session of the simulation, whose panes start these launch files,
 bash ./RUN-TMUX-SESSION.bash "${USER}" default-gazebo
 ```
 
+Press `l` in each pane, which keeps the simulation on this machine, away from a real robot on the network.
+
 | Launch File | Description |
 | --- | --- |
 | `turtlebot3_bringup_default_gazebo.launch.py` | The TurtleBot3 in its world of Gazebo, with the bridge of `ros_gz` and `robot_state_publisher`, and `gui:=false` for the server alone with headless rendering |
