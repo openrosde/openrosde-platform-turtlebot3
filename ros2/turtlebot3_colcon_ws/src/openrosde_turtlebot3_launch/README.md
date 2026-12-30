@@ -23,7 +23,10 @@ bash ./RUN-TMUX-SESSION.bash "${USER}" default-gazebo
 
 ## Real Robot
 
-Bring up the Robotis TurtleBot3 robot from the Ubuntu development machine, once its computer runs ROS 2:
+> [!WARNING]
+> **On ROS 2, this platform has run in the Gazebo simulation only, and never on a real TurtleBot3.**
+
+Bring up the robot of `OPENROSDE_ROBOT_HOSTNAME` from the Ubuntu development machine, once its computer runs ROS 2:
 
 ```shell
 bash ./BRINGUP-ROS-ROBOT.bash <robot-hostname> #[docker-project]

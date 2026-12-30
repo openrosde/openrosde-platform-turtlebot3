@@ -18,6 +18,9 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 | `turtlebot3-ros1` | [Robotis TurtleBot3 (Waffle Pi)](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/)          | ROS 1 Noetic  | [docs/robot-platforms/turtlebot3-ros1.md](docs/robot-platforms/turtlebot3-ros1.md) |
 | `turtlebot3-ros2` | [Robotis TurtleBot3 (Waffle Pi)](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/) on ROS 2 | ROS 2 Lyrical | [docs/robot-platforms/turtlebot3-ros2.md](docs/robot-platforms/turtlebot3-ros2.md) |
 
+> [!WARNING]
+> **On ROS 2, this platform has run in the Gazebo simulation only, and never on a real TurtleBot3.**
+
 ## 🚀 Quick Start
 
 1. Clone and set up the core of OpenRoSDE on the Ubuntu development machine, as its [Quick Start](https://github.com/openrosde/openrosde#-quick-start) describes:
@@ -111,7 +114,7 @@ It calls the reusable workflow `extension.yml` of the core, `openrosde/openrosde
 - It also checks that no script of the CI can move a robot, and that the meshes of the workspaces convert into valid GLB files.
 
 The CI of the core of OpenRoSDE tests this platform at the commit that `ci/extensions.repos` of the core pins: it builds or reuses the image `ghcr.io/openrosde/turtlebot3-ros1-devel`, builds the Catkin workspaces in it, and checks every launch entry point of the panes.
-It publishes the image as `dev` or `main` from those branches of the core, and under the tag of a release of the core, such as `v3.0.0`.
+It publishes the image as `dev` or `main` from those branches of the core, and under the tag of each release of the core.
 It does the same for `turtlebot3-ros2` with the image `turtlebot3-ros2-devel` on the base image of ROS 2, builds its colcon workspace, and runs `ci/check-in-container.bash`, which drives the TurtleBot3 in Gazebo over `rosbridge` and fetches its robot model, with no network.
 
 ## 🔗 External Resources
