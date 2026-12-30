@@ -1,6 +1,6 @@
 # openrosde_turtlebot3_launch
 
-The `openrosde_turtlebot3_launch` package provides launch files for the Robotis TurtleBot3 platform on ROS 2, `turtlebot3-ros2`, beside the package of the same name in `ros/turtlebot3_catkin_ws/` for the platform on ROS 1.
+The `openrosde_turtlebot3_launch` package provides launch files for the Robotis TurtleBot3 platform on ROS 2, `turtlebot3-ros2`, beside the package of the same name in `ros1/turtlebot3_catkin_ws/` for the platform on ROS 1.
 
 - Maintainer: Lotfi El Hafi ([lotfi@coarobo.com](mailto:lotfi@coarobo.com)).
 - Author: Lotfi El Hafi ([lotfi@coarobo.com](mailto:lotfi@coarobo.com)).

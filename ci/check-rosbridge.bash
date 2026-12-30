@@ -4,7 +4,7 @@
 # It starts 'ci/turtlebot3_rosbridge_check.launch.xml': the TurtleBot3 in Gazebo without a window, with the server alone and headless rendering, and 'rosbridge' on port 9090 with the file service, as 'openrosde_launch:rosbridge_server_default.launch.xml' starts them.
 # The WebSocket client 'ci/check-rosbridge.py' then connects to port 9090 and checks '/clock', '/joint_states', '/tf', '/tf_static', '/scan', and the transient local topic 'robot_description', fetches every mesh of the description and its GLB through '/file_server/get_file', and drives the simulated robot with a 'geometry_msgs/msg/TwistStamped' on '/cmd_vel' until '/odom' moves, then stops it.
 # It starts nothing in a container with a network interface other than the loopback that is up, so that only the simulated robot can move, as in the container of the CI, which is disconnected from every network before any check runs.
-# 'gitlab-ci/check-no-motion.bash' of the core allows its launch file, since 'ci/allowed-simulation-launches.txt' names it.
+# 'ci/check-no-motion.bash' of the core allows its launch file, since 'ci/allowed-simulation-launches.txt' names it.
 #
 # Usage: bash ./ci/check-rosbridge.bash [timeout]
 #
@@ -65,7 +65,7 @@ trap openrosde-turtlebot3-stop-launch EXIT
 
 ################################################################################
 
-# Wait until no earlier check of the job listens on port 9090 any more, such as the 'rosbridge' of 'gitlab-ci/check-robot-model.bash' of the core, so that the client reaches the 'rosbridge' of this check.
+# Wait until no earlier check of the job listens on port 9090 any more, such as the 'rosbridge' of 'ci/check-robot-model.bash' of the core, so that the client reaches the 'rosbridge' of this check.
 for OPENROSDE_TURTLEBOT3_WAITED_SECONDS in $(seq 1 30); do
   (echo > /dev/tcp/127.0.0.1/9090) > /dev/null 2>&1 || break
   sleep 1

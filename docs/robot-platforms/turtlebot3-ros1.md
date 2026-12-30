@@ -25,7 +25,7 @@ Clone this platform into `extensions/` of the core of OpenRoSDE, then switch to 
 
 ```shell
 git clone https://github.com/openrosde/openrosde-platform-turtlebot3.git extensions/openrosde-platform-turtlebot3
-bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3
+bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3-ros1
 ```
 
 > [!NOTE]

@@ -1,6 +1,6 @@
 # OpenRoSDE Platform TurtleBot3
 
-The Robotis TurtleBot3 (Waffle Pi) platforms of [OpenRoSDE](https://github.com/openrosde/openrosde), read "Open Robotic SDE", the open-source Software Development Environment for collaborative robotics research maintained by [Coarobo GK](https://coarobo.com/): `turtlebot3` on ROS 1 Noetic, and `turtlebot3-ros2` on ROS 2 Lyrical beside it.
+The Robotis TurtleBot3 (Waffle Pi) platforms of [OpenRoSDE](https://github.com/openrosde/openrosde), read "Open Robotic SDE", the open-source Software Development Environment for collaborative robotics research maintained by [Coarobo GK](https://coarobo.com/): `turtlebot3-ros1` on ROS 1 Noetic, and `turtlebot3-ros2` on ROS 2 Lyrical beside it.
 It is an extension that OpenRoSDE finds by name once it is cloned into `extensions/openrosde-platform-turtlebot3/` of the core.
 
 [![Test with OpenRoSDE](https://github.com/openrosde/openrosde-platform-turtlebot3/actions/workflows/test-with-openrosde.yml/badge.svg?branch=main)](https://github.com/openrosde/openrosde-platform-turtlebot3/actions/workflows/test-with-openrosde.yml)
@@ -15,7 +15,7 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 
 | Platform          | Robot                                                                                                        | ROS           | Documentation                                                                      |
 | ----------------- | ------------------------------------------------------------------------------------------------------------ | ------------- | ---------------------------------------------------------------------------------- |
-| `turtlebot3`      | [Robotis TurtleBot3 (Waffle Pi)](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/)          | ROS 1 Noetic  | [docs/robot-platforms/turtlebot3.md](docs/robot-platforms/turtlebot3.md)           |
+| `turtlebot3-ros1` | [Robotis TurtleBot3 (Waffle Pi)](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/)          | ROS 1 Noetic  | [docs/robot-platforms/turtlebot3-ros1.md](docs/robot-platforms/turtlebot3-ros1.md) |
 | `turtlebot3-ros2` | [Robotis TurtleBot3 (Waffle Pi)](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/) on ROS 2 | ROS 2 Lyrical | [docs/robot-platforms/turtlebot3-ros2.md](docs/robot-platforms/turtlebot3-ros2.md) |
 
 ## 🚀 Quick Start
@@ -33,10 +33,10 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
     git clone https://github.com/openrosde/openrosde-platform-turtlebot3.git extensions/openrosde-platform-turtlebot3
     ```
 
-3. Switch to the platform, `turtlebot3` on ROS 1 or `turtlebot3-ros2` on ROS 2, which also clones the Git submodules of every extension and applies their patches:
+3. Switch to the platform, `turtlebot3-ros1` on ROS 1 or `turtlebot3-ros2` on ROS 2, which also clones the Git submodules of every extension and applies their patches:
 
     ```shell
-    bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3
+    bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3-ros1
     ```
 
 4. Pull or build the Docker images, then run the container and build the Catkin workspaces, or the colcon workspaces on ROS 2:
@@ -60,15 +60,14 @@ Update the platform with `git -C extensions/openrosde-platform-turtlebot3 pull`,
 
 | Path                                                | Content                                                                                                                                                                                                                          |
 | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `env/turtlebot3.env`                                | Default setup of the platform, which `bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3` copies to `.env.custom` of the core.                                                                                                         |
-| `docker/turtlebot3-devel/Dockerfile`                | Platform image `turtlebot3-devel`, built on the image `openrosde-base` of the core.                                                                                                                                              |
-| `docker/docker-compose-turtlebot3.yaml`             | Docker Compose overlay of the platform.                                                                                                                                                                                          |
-| `ros/turtlebot3_catkin_ws/`                         | Catkin workspace with `openrosde_turtlebot3_launch` and `openrosde_turtlebot3_behaviors`.                                                                                                                                        |
-| `tmux/turtlebot3.panes`                             | Panes of the `tmux` sessions of the platform.                                                                                                                                                                                    |
-| `terminator/turtlebot3.config`                      | Terminator layouts of the platform, until `tmux` replaces them.                                                                                                                                                                  |
-| `scripts/turtlebot3/`                               | Bringup of the robot over SSH and shell configuration of the container.                                                                                                                                                          |
+| `env/turtlebot3-ros1.env`                           | Default setup of the platform, which `bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3-ros1` copies to `.env.custom` of the core.                                                                                                    |
+| `docker/turtlebot3-ros1-devel/Dockerfile`           | Platform image `turtlebot3-ros1-devel`, built on the image `openrosde-base-ros1` of the core.                                                                                                                                    |
+| `docker/docker-compose-turtlebot3-ros1.yaml`        | Docker Compose overlay of the platform.                                                                                                                                                                                          |
+| `ros1/turtlebot3_catkin_ws/`                        | Catkin workspace with `openrosde_turtlebot3_launch` and `openrosde_turtlebot3_behaviors`.                                                                                                                                        |
+| `tmux/turtlebot3-ros1.panes`                        | Panes of the `tmux` sessions of the platform.                                                                                                                                                                                    |
+| `scripts/turtlebot3-ros1/`                          | Bringup of the robot over SSH and shell configuration of the container.                                                                                                                                                          |
 | `ci/allowed-duplicate-nodes.txt`                    | Nodes that two panes of one layout start on purpose, which the CI of the core reads.                                                                                                                                             |
-| `docs/robot-platforms/turtlebot3.md`                | Documentation of the platform.                                                                                                                                                                                                   |
+| `docs/robot-platforms/turtlebot3-ros1.md`           | Documentation of the platform.                                                                                                                                                                                                   |
 | `env/turtlebot3-ros2.env`                           | Default setup of the platform on ROS 2, which sets `OPENROSDE_ROS_VERSION=2` and `OPENROSDE_ROS_DISTRO=lyrical`.                                                                                                                 |
 | `docker/turtlebot3-ros2-devel/Dockerfile`           | Platform image `turtlebot3-ros2-devel`, built on the image `openrosde-base-ros2` of the core.                                                                                                                                    |
 | `docker/docker-compose-turtlebot3-ros2.yaml`        | Docker Compose overlay of the platform on ROS 2.                                                                                                                                                                                 |
@@ -90,10 +89,10 @@ The layout is the one of the core, which the [Extensions](https://github.com/ope
 
 | Document                                                                                                      | Description                                                                               |
 | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [Robot Platforms / TurtleBot3](docs/robot-platforms/turtlebot3.md)                                            | Robotis TurtleBot3 (Waffle Pi) configuration, simulation, and operation                   |
+| [Robot Platforms / TurtleBot3](docs/robot-platforms/turtlebot3-ros1.md)                                       | Robotis TurtleBot3 (Waffle Pi) configuration, simulation, and operation                   |
 | [Robot Platforms / TurtleBot3 on ROS 2](docs/robot-platforms/turtlebot3-ros2.md)                              | Robotis TurtleBot3 (Waffle Pi) on ROS 2 Lyrical: packages, simulation, real robot, and CI |
-| [`openrosde_turtlebot3_launch`](ros/turtlebot3_catkin_ws/src/openrosde_turtlebot3_launch/README.md)           | Launch files of the platform on ROS 1                                                     |
-| [`openrosde_turtlebot3_behaviors`](ros/turtlebot3_catkin_ws/src/openrosde_turtlebot3_behaviors/README.md)     | FlexBE behaviors of the platform on ROS 1                                                 |
+| [`openrosde_turtlebot3_launch`](ros1/turtlebot3_catkin_ws/src/openrosde_turtlebot3_launch/README.md)          | Launch files of the platform on ROS 1                                                     |
+| [`openrosde_turtlebot3_behaviors`](ros1/turtlebot3_catkin_ws/src/openrosde_turtlebot3_behaviors/README.md)    | FlexBE behaviors of the platform on ROS 1                                                 |
 | [`openrosde_turtlebot3_launch` on ROS 2](ros2/turtlebot3_colcon_ws/src/openrosde_turtlebot3_launch/README.md) | Launch files of the platform on ROS 2                                                     |
 | [ROS 2](https://github.com/openrosde/openrosde/blob/dev/docs/ros2.md)                                         | How OpenRoSDE runs a platform on ROS 2 beside those on ROS 1                              |
 | [Basic Usage](https://github.com/openrosde/openrosde/blob/dev/docs/basic-usage.md)                            | Full setup guide of the core of OpenRoSDE                                                 |
@@ -104,13 +103,13 @@ The layout is the one of the core, which the [Extensions](https://github.com/ope
 `.github/workflows/test-with-openrosde.yml` runs on every push to `dev` or `main`, on every pull request, and by hand (`workflow_dispatch`).
 It calls the reusable workflow `extension.yml` of the core, `openrosde/openrosde/.github/workflows/extension.yml@dev` with `core-ref: dev`, which publishes nothing:
 
-- It checks out the core on `dev` and clones the public extensions that `gitlab-ci/extensions.repos` of the core pins.
+- It checks out the core on `dev` and clones the public extensions that `ci/extensions.repos` of the core pins.
 - It checks out the commit under test in place of the pinned clone of this platform, so that a pull request from a fork is tested too.
-- It tests only the setups that activate this platform, `turtlebot3` and `turtlebot3-ros2`, and builds the image of each platform locally on the published images of the core.
+- It tests only the setups that activate this platform, `turtlebot3-ros1` and `turtlebot3-ros2`, and builds the image of each platform locally on the published images of the core.
 - It builds the Catkin or colcon workspaces in that image, then checks every launch entry point of the panes and runs `ci/check-in-container.bash` of this platform in a container with no network.
 - It also checks that no script of the CI can move a robot, and that the meshes of the workspaces convert into valid GLB files.
 
-The CI of the core of OpenRoSDE tests this platform at the commit that `gitlab-ci/extensions.repos` of the core pins: it builds or reuses the image `ghcr.io/openrosde/turtlebot3-devel`, builds the Catkin workspaces in it, and checks every launch entry point of the panes.
+The CI of the core of OpenRoSDE tests this platform at the commit that `ci/extensions.repos` of the core pins: it builds or reuses the image `ghcr.io/openrosde/turtlebot3-ros1-devel`, builds the Catkin workspaces in it, and checks every launch entry point of the panes.
 It publishes the image as `dev` or `main` from those branches of the core, and under the tag of a release of the core, such as `v3.0.0`.
 It does the same for `turtlebot3-ros2` with the image `turtlebot3-ros2-devel` on the base image of ROS 2, builds its colcon workspace, and runs `ci/check-in-container.bash`, which drives the TurtleBot3 in Gazebo over `rosbridge` and fetches its robot model, with no network.
 
@@ -157,13 +156,13 @@ See [`LICENSE`](LICENSE) for the license, and [`NOTICE`](NOTICE) for the MIT not
 ## 📜 Third-Party Software
 
 This repository holds no third-party code, and points to the sources of `turtlebot3` of ROBOTIS as a Git submodule, which its patch changes.
-The images `turtlebot3-devel` and `turtlebot3-ros2-devel` and the workspaces bring the third-party software below, each under its own license, as [`NOTICE`](NOTICE) records.
+The images `turtlebot3-ros1-devel` and `turtlebot3-ros2-devel` and the workspaces bring the third-party software below, each under its own license, as [`NOTICE`](NOTICE) records.
 
-| Component                                                                                                 | Source                                                                                                                   | License                                                                     |
-| --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| TurtleBot3 packages of ROBOTIS: `turtlebot3`, `turtlebot3_msgs`, and `turtlebot3_simulations`             | Debian packages `ros-noetic-turtlebot3*` of the image `turtlebot3-devel`, from https://github.com/ROBOTIS-GIT/turtlebot3 | [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) (ROBOTIS CO., LTD.) |
-| ROS Noetic, Gazebo, FlexBE, and the other packages of the image `openrosde-base`                          | The core of OpenRoSDE, https://github.com/openrosde/openrosde                                                            | Per upstream, such as BSD, Apache-2.0, or MIT                               |
-| TurtleBot3 packages of ROBOTIS on ROS 2: `turtlebot3_msgs`, `turtlebot3_simulations`, and `dynamixel_sdk` | Debian packages `ros-lyrical-*` of the image `turtlebot3-ros2-devel`, from https://github.com/ROBOTIS-GIT                | [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) (ROBOTIS CO., LTD.) |
-| `turtlebot3` of ROBOTIS at `2.3.7`                                                                        | Git submodule `ros2/turtlebot3_colcon_ws/src/turtlebot3`, from https://github.com/ROBOTIS-GIT/turtlebot3                 | [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) (ROBOTIS CO., LTD.) |
-| Models `Ground Plane` and `Sun` of OpenRobotics                                                           | Gazebo Fuel, cached in the image `turtlebot3-ros2-devel`, from https://app.gazebosim.org/OpenRobotics                    | [CC0-1.0](https://spdx.org/licenses/CC0-1.0.html)                           |
-| ROS 2 Lyrical, Gazebo Jetty, and the other packages of the image `openrosde-base-ros2`                    | The core of OpenRoSDE, https://github.com/openrosde/openrosde                                                            | Per upstream, such as BSD, Apache-2.0, or MIT                               |
+| Component                                                                                                 | Source                                                                                                                        | License                                                                     |
+| --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| TurtleBot3 packages of ROBOTIS: `turtlebot3`, `turtlebot3_msgs`, and `turtlebot3_simulations`             | Debian packages `ros-noetic-turtlebot3*` of the image `turtlebot3-ros1-devel`, from https://github.com/ROBOTIS-GIT/turtlebot3 | [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) (ROBOTIS CO., LTD.) |
+| ROS Noetic, Gazebo, FlexBE, and the other packages of the image `openrosde-base-ros1`                     | The core of OpenRoSDE, https://github.com/openrosde/openrosde                                                                 | Per upstream, such as BSD, Apache-2.0, or MIT                               |
+| TurtleBot3 packages of ROBOTIS on ROS 2: `turtlebot3_msgs`, `turtlebot3_simulations`, and `dynamixel_sdk` | Debian packages `ros-lyrical-*` of the image `turtlebot3-ros2-devel`, from https://github.com/ROBOTIS-GIT                     | [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) (ROBOTIS CO., LTD.) |
+| `turtlebot3` of ROBOTIS at `2.3.7`                                                                        | Git submodule `ros2/turtlebot3_colcon_ws/src/turtlebot3`, from https://github.com/ROBOTIS-GIT/turtlebot3                      | [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html) (ROBOTIS CO., LTD.) |
+| Models `Ground Plane` and `Sun` of OpenRobotics                                                           | Gazebo Fuel, cached in the image `turtlebot3-ros2-devel`, from https://app.gazebosim.org/OpenRobotics                         | [CC0-1.0](https://spdx.org/licenses/CC0-1.0.html)                           |
+| ROS 2 Lyrical, Gazebo Jetty, and the other packages of the image `openrosde-base-ros2`                    | The core of OpenRoSDE, https://github.com/openrosde/openrosde                                                                 | Per upstream, such as BSD, Apache-2.0, or MIT                               |
