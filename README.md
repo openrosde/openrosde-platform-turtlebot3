@@ -72,7 +72,7 @@ Update the platform with `git -C extensions/openrosde-platform-turtlebot3 pull`,
 | `docker/turtlebot3-ros2-devel/Dockerfile`           | Platform image `turtlebot3-ros2-devel`, built on the image `openrosde-base-ros2` of the core.                                                                                                                                    |
 | `docker/docker-compose-turtlebot3-ros2.yaml`        | Docker Compose overlay of the platform on ROS 2.                                                                                                                                                                                 |
 | `ros2/turtlebot3_colcon_ws/`                        | Colcon workspace with `openrosde_turtlebot3_launch`, `openrosde_turtlebot3_behaviors`, and the Git submodule `turtlebot3` of ROBOTIS, pinned at `2.3.7`.                                                                         |
-| `patches/ros2/turtlebot3_colcon_ws/src/turtlebot3/` | Patch that builds `turtlebot3_node` on ROS 2 Lyrical.                                                                                                                                                                            |
+| `patches/ros2/turtlebot3_colcon_ws/src/turtlebot3/` | Patches that build `turtlebot3_node` on ROS 2 Lyrical, and that let Nav2 turn the robot at its target.                                                                                                                           |
 | `tmux/turtlebot3-ros2.panes`                        | Panes of the `tmux` sessions of the platform on ROS 2.                                                                                                                                                                           |
 | `scripts/turtlebot3-ros2/`                          | Bringup of the robot on ROS 2 over SSH and shell configuration of the container.                                                                                                                                                 |
 | `ci/check-in-container.bash`                        | Check of the TurtleBot3 on ROS 2 in Gazebo over `rosbridge`, with its robot model, which the CI runs with no network through `ci/check-rosbridge.bash`, `ci/check-rosbridge.py`, and `ci/turtlebot3_rosbridge_check.launch.xml`. |
@@ -156,7 +156,7 @@ See [`LICENSE`](LICENSE) for the license, and [`NOTICE`](NOTICE) for the MIT not
 
 ## 📜 Third-Party Software
 
-This repository holds no third-party code, and points to the sources of `turtlebot3` of ROBOTIS as a Git submodule, which its patch changes.
+This repository holds no third-party code, and points to the sources of `turtlebot3` of ROBOTIS as a Git submodule, which its patches change.
 The images `turtlebot3-ros1-devel` and `turtlebot3-ros2-devel` and the workspaces bring the third-party software below, each under its own license, as [`NOTICE`](NOTICE) records.
 
 | Component                                                                                                 | Source                                                                                                                        | License                                                                     |

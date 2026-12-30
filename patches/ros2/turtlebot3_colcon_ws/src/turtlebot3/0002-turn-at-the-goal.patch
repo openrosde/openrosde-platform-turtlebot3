@@ -1,0 +1,48 @@
+diff --git a/turtlebot3_navigation2/param/burger.yaml b/turtlebot3_navigation2/param/burger.yaml
+--- a/turtlebot3_navigation2/param/burger.yaml
++++ b/turtlebot3_navigation2/param/burger.yaml
+@@ -143,7 +143,7 @@ controller_server:
+       linear_granularity: 0.05
+       angular_granularity: 0.025
+       transform_tolerance: 0.2
+-      xy_goal_tolerance: 0.05
++      xy_goal_tolerance: 0.25
+       trans_stopped_velocity: 0.25
+       short_circuit_trajectory_evaluation: true
+       stateful: true
+diff --git a/turtlebot3_navigation2/param/burger_cam.yaml b/turtlebot3_navigation2/param/burger_cam.yaml
+--- a/turtlebot3_navigation2/param/burger_cam.yaml
++++ b/turtlebot3_navigation2/param/burger_cam.yaml
+@@ -143,7 +143,7 @@ controller_server:
+       linear_granularity: 0.05
+       angular_granularity: 0.025
+       transform_tolerance: 0.2
+-      xy_goal_tolerance: 0.05
++      xy_goal_tolerance: 0.25
+       trans_stopped_velocity: 0.25
+       short_circuit_trajectory_evaluation: true
+       stateful: true
+diff --git a/turtlebot3_navigation2/param/waffle.yaml b/turtlebot3_navigation2/param/waffle.yaml
+--- a/turtlebot3_navigation2/param/waffle.yaml
++++ b/turtlebot3_navigation2/param/waffle.yaml
+@@ -143,7 +143,7 @@ controller_server:
+       linear_granularity: 0.05
+       angular_granularity: 0.025
+       transform_tolerance: 0.5
+-      xy_goal_tolerance: 0.05
++      xy_goal_tolerance: 0.25
+       trans_stopped_velocity: 0.25
+       short_circuit_trajectory_evaluation: true
+       stateful: true
+diff --git a/turtlebot3_navigation2/param/waffle_pi.yaml b/turtlebot3_navigation2/param/waffle_pi.yaml
+--- a/turtlebot3_navigation2/param/waffle_pi.yaml
++++ b/turtlebot3_navigation2/param/waffle_pi.yaml
+@@ -143,7 +143,7 @@ controller_server:
+       linear_granularity: 0.05
+       angular_granularity: 0.025
+       transform_tolerance: 0.5
+-      xy_goal_tolerance: 0.05
++      xy_goal_tolerance: 0.25
+       trans_stopped_velocity: 0.25
+       short_circuit_trajectory_evaluation: true
+       stateful: true

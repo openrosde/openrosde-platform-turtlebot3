@@ -10,7 +10,7 @@ It holds the robot as sold, with its public drivers, on ROS 1 as `turtlebot3-ros
 - `env/`, `docker/`, `scripts/`, and `tmux/`: The files of both platforms, named `turtlebot3-ros1` and `turtlebot3-ros2`.
 - `ros1/turtlebot3_catkin_ws/src/`: The ROS 1 packages `openrosde_turtlebot3_launch` and `openrosde_turtlebot3_behaviors`.
 - `ros2/turtlebot3_colcon_ws/src/`: The ROS 2 packages `openrosde_turtlebot3_launch` and `openrosde_turtlebot3_behaviors`, beside the submodule `turtlebot3`.
-- `patches/`: The patch of the submodule on ROS 2.
+- `patches/`: The patches of the submodule on ROS 2.
 - `docs/robot-platforms/`: The guide of each platform.
 - `ci/`: The check of `rosbridge` with the robot in Gazebo on ROS 2, and the list of the nodes that may appear twice.
 

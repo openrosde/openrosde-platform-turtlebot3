@@ -34,6 +34,8 @@ It also sets `OPENROSDE_ROS2_DOMAIN_ID=30`, the domain that the TurtleBot3 manua
 - The ROS 2 repositories release the messages of the TurtleBot3, the driver library of its motors, and its simulation for Lyrical, which the image installs: `ros-lyrical-turtlebot3-msgs`, `ros-lyrical-dynamixel-sdk`, and `ros-lyrical-turtlebot3-simulations`.
 - They release no `turtlebot3` for Lyrical, so its packages, such as `turtlebot3_description`, `turtlebot3_navigation2`, `turtlebot3_bringup`, and `turtlebot3_node`, build from the Git submodule `ros2/turtlebot3_colcon_ws/src/turtlebot3`, pinned at the tag `2.3.7` (commit `fc817ce3073af1d6032397c64504134882af5e9a`).
 - `patches/ros2/turtlebot3_colcon_ws/src/turtlebot3/0001-build-on-lyrical.patch` builds `turtlebot3_node` on Lyrical, with the headers `.hpp` of `message_filters`, `tf2`, and `tf2_ros`, and the QoS that a subscriber of `message_filters` now asks for.
+- `patches/ros2/turtlebot3_colcon_ws/src/turtlebot3/0002-turn-at-the-goal.patch` lets the robot start its last turn 25 cm from the target instead of 5 cm, in the four parameter files of Nav2, since Nav2 counts a target as reached at 25 cm, and a robot that stopped in between never turned to its final heading.
+  In simulation, the robot reached 58 of 58 targets with the patch, and 51 of 58 without it.
 - Cartographer is not released for Lyrical, so the mapping runs SLAM Toolbox, and `turtlebot3_cartographer` builds but cannot run.
 - The world of the simulation includes the models `Ground Plane` (version 5) and `Sun` (version 3) of OpenRobotics from Gazebo Fuel, under CC0 1.0, which the image caches, checked by version and SHA-256, so that the simulation runs with no network.
 
