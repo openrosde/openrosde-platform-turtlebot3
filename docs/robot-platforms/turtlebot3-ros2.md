@@ -28,8 +28,8 @@ It also sets `OPENROSDE_ROS2_DOMAIN_ID=30`, the domain that the TurtleBot3 manua
 | --- | --- |
 | Image | `turtlebot3-ros2-devel`, built from `docker/turtlebot3-ros2-devel/Dockerfile` on `openrosde-base-ros2` |
 | Workspace | `ros2/turtlebot3_colcon_ws/`, with `openrosde_turtlebot3_launch`, `openrosde_turtlebot3_behaviors`, and the Git submodule `turtlebot3` of ROBOTIS |
-| Launch package | `openrosde_turtlebot3_launch`, which `scripts/turtlebot3-ros2/initialize-bash-shell.bash` names |
-| Model | `TURTLEBOT3_MODEL=waffle_pi` and `LDS_MODEL=LDS-01`, set by the same script |
+| Launch package | `openrosde_turtlebot3_launch`, which the core names after the robot |
+| Model | `TURTLEBOT3_MODEL=waffle_pi` and `LDS_MODEL=LDS-01`, set by `scripts/turtlebot3-ros2/initialize-bash-shell.bash` |
 | Panes | `tmux/turtlebot3-ros2.panes`, in the layouts `default-gazebo` and `default-realworld` |
 
 ## 📦 Packages

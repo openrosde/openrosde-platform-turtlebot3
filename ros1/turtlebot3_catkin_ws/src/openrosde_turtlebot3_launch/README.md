@@ -23,10 +23,13 @@ bash ./RUN-TMUX-SESSION.bash "${USER}" default-gazebo
 
 ## Real Robot
 
-Bring up the Robotis TurtleBot3 robot from the Ubuntu development machine:
+> [!WARNING]
+> The bringup starts the driver of the wheels on the robot, which then follows every velocity command, so put the robot on the floor and stay beside it.
+
+Start the ROS master on the Ubuntu development machine first, such as with `roscore` in the Docker container, then bring up the Robotis TurtleBot3 robot from the same machine, with its host name:
 
 ```shell
-bash ./BRINGUP-ROS-ROBOT.bash <rosmaster-hostname> #[docker-project]
+bash ./BRINGUP-ROS-ROBOT.bash <rosmaster-hostname>.local #[docker-project]
 ```
 
 Then launch RViz and the mapping stack:
@@ -61,3 +64,6 @@ roslaunch openrosde_launch flexbe_app_default.launch
 ```
 
 Load the `TurtleBot3 Example Behavior` behavior in the FlexBE App and press **Start**.
+
+> [!WARNING]
+> The behavior drives the robot as soon as it starts, to fixed positions of the simulated world, so never start it with another map, and start it on the real robot only with a person beside it.

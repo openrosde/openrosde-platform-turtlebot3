@@ -176,10 +176,14 @@ These configurations are only necessary for a new robot or after a factory reset
 
 ## 📡 ROS Communication
 
-You can bring up the Robotis TurtleBot3 (Waffle Pi) by executing the following script on the Ubuntu development machine:
+> [!WARNING]
+> The bringup starts the driver of the wheels on the robot, which then follows every velocity command, so put the robot on the floor and stay beside it.
+
+The nodes of the robot need the ROS master, which runs on the Ubuntu development machine, so start it first, such as with `roscore` in the Docker container.
+You can then bring up the Robotis TurtleBot3 (Waffle Pi) by executing the following script on the Ubuntu development machine, with its host name as in `ROS_MASTER_URI` above:
 
 ```shell
-bash ./BRINGUP-ROS-ROBOT.bash <rosmaster-hostname> #[docker-project]
+bash ./BRINGUP-ROS-ROBOT.bash <rosmaster-hostname>.local #[docker-project]
 ```
 
 Alternatively, you can use the Gazebo simulator to test without a physical robot:
@@ -241,3 +245,6 @@ roslaunch openrosde_launch flexbe_app_default.launch
 ```
 
 Load the `TurtleBot3 Example Behavior` behavior in the FlexBE App and press **Start**.
+
+> [!WARNING]
+> The behavior drives the robot as soon as it starts, to fixed positions of the simulated world, so never start it with another map, and start it on the real robot only with a person beside it.
