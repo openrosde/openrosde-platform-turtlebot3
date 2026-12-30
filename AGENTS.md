@@ -4,14 +4,13 @@ Instructions for AI agents and people working on this repository, the platform o
 
 ## Repository Overview
 
-This repository is an extension that the core of OpenRoSDE finds once it is cloned into `extensions/openrosde-platform-turtlebot3/` of the core, where `bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3` or `turtlebot3-ros2` selects it.
-It holds the robot as sold, with its public drivers, on ROS 1 Noetic as `turtlebot3`, and on ROS 2 as `turtlebot3-ros2`, and nothing else.
+This repository is an extension that the core of OpenRoSDE finds once it is cloned into `extensions/openrosde-platform-turtlebot3/` of the core, where `bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3-ros1` or `turtlebot3-ros2` selects it.
+It holds the robot as sold, with its public drivers, on ROS 1 as `turtlebot3-ros1` and on ROS 2 as `turtlebot3-ros2`, and nothing else.
 
-- `env/`, `docker/`, `scripts/`, and `tmux/`: The files of both platforms, named `turtlebot3` and `turtlebot3-ros2`.
-- `ros/turtlebot3_catkin_ws/src/`: The ROS 1 packages `openrosde_turtlebot3_launch` and `openrosde_turtlebot3_behaviors`.
+- `env/`, `docker/`, `scripts/`, and `tmux/`: The files of both platforms, named `turtlebot3-ros1` and `turtlebot3-ros2`.
+- `ros1/turtlebot3_catkin_ws/src/`: The ROS 1 packages `openrosde_turtlebot3_launch` and `openrosde_turtlebot3_behaviors`.
 - `ros2/turtlebot3_colcon_ws/src/`: The ROS 2 package `openrosde_turtlebot3_launch`, beside the submodule `turtlebot3`.
 - `patches/`: The patch of the submodule on ROS 2.
-- `terminator/turtlebot3.config`: The panes of `tmux/turtlebot3.panes` for Terminator, which stay the same in both files until Terminator leaves OpenRoSDE.
 - `docs/robot-platforms/`: The guide of each platform.
 - `ci/`: The check of `rosbridge` with the robot in Gazebo on ROS 2, and the list of the nodes that may appear twice.
 
@@ -97,7 +96,7 @@ Another section of this file can add to these rules or name an exception, and th
 
 ## Safety Rules
 
-- Never run `scripts/turtlebot3/bringup-ros-robot.bash` or `scripts/turtlebot3-ros2/bringup-ros-robot.bash`, or open a `default-realworld` layout, unless a person is with the robot and has asked for it, since the scripts reach the computer of the robot by SSH and the layouts connect to the real robot.
+- Never run `scripts/turtlebot3-ros1/bringup-ros-robot.bash` or `scripts/turtlebot3-ros2/bringup-ros-robot.bash`, or open a `default-realworld` layout, unless a person is with the robot and has asked for it, since the scripts reach the computer of the robot by SSH and the layouts connect to the real robot.
 - Start no launch file from a script of `ci/`, unless it is a simulation that `ci/allowed-simulation-launches.txt` names.
 - Add no setup, serial number, network address, or product binding of a company, since these live in a private extension of that company.
 - Record any new third-party software in `NOTICE`, and keep this repository under the Apache License 2.0.
@@ -106,6 +105,6 @@ Another section of this file can add to these rules or name an exception, and th
 ## Checking Commands
 
 - The workflow `test-with-openrosde.yml` tests every pull request with `dev` of the core on the setups that use this platform, and publishes nothing.
-- Check that no script of `ci/` can move a robot with `bash ./gitlab-ci/check-no-motion.bash extensions/openrosde-platform-turtlebot3/ci`, run from the core that holds this clone in `extensions/`.
+- Check that no script of `ci/` can move a robot with `bash ./ci/check-no-motion.bash extensions/openrosde-platform-turtlebot3/ci`, run from the core that holds this clone in `extensions/`.
 - Build the images and the workspaces on the Ubuntu development machine, as the Quick Start of `README.md` describes, or leave the full build to the CI and say so.
-- The core tests the commit of this repository that its `gitlab-ci/extensions.repos` pins, so a merged change reaches the CI of the core only once a pull request of the core moves that pin.
+- The core tests the commit of this repository that its `ci/extensions.repos` pins, so a merged change reaches the CI of the core only once a pull request of the core moves that pin.
