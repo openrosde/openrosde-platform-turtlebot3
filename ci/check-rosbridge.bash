@@ -42,10 +42,14 @@ export ROS_DOMAIN_ID=77
 unset ROS_STATIC_PEERS
 source "${OPENROSDE_TURTLEBOT3_CI_DIR}/../scripts/turtlebot3-ros2/initialize-bash-shell.bash"
 
-# Stop every node of the launch file, Gazebo included, by stopping its process group, then print the end of its log when the check failed.
+# Print the end of the log of the launch file when the check failed, before the shutdown fills it, then stop every node of the launch file, Gazebo included, by stopping its process group.
 function openrosde-turtlebot3-stop-launch () {
   local OPENROSDE_TURTLEBOT3_CHECK_EXIT_CODE=$?
   local OPENROSDE_TURTLEBOT3_WAITED_SECONDS
+  if [ "${OPENROSDE_TURTLEBOT3_CHECK_EXIT_CODE}" -ne 0 ]; then
+    echo "End of the log of 'ci/turtlebot3_rosbridge_check.launch.xml':"
+    tail -n 80 "${OPENROSDE_TURTLEBOT3_LAUNCH_LOG_FILE}"
+  fi
   if [ -n "${OPENROSDE_TURTLEBOT3_LAUNCH_PID}" ]; then
     kill -INT -- "-${OPENROSDE_TURTLEBOT3_LAUNCH_PID}" > /dev/null 2>&1
     for OPENROSDE_TURTLEBOT3_WAITED_SECONDS in $(seq 1 30); do
@@ -53,10 +57,6 @@ function openrosde-turtlebot3-stop-launch () {
       sleep 1
     done
     kill -KILL -- "-${OPENROSDE_TURTLEBOT3_LAUNCH_PID}" > /dev/null 2>&1
-  fi
-  if [ "${OPENROSDE_TURTLEBOT3_CHECK_EXIT_CODE}" -ne 0 ]; then
-    echo "End of the log of 'ci/turtlebot3_rosbridge_check.launch.xml':"
-    tail -n 80 "${OPENROSDE_TURTLEBOT3_LAUNCH_LOG_FILE}"
   fi
   rm -f "${OPENROSDE_TURTLEBOT3_LAUNCH_LOG_FILE}"
   exit "${OPENROSDE_TURTLEBOT3_CHECK_EXIT_CODE}"
