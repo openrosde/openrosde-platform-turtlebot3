@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://openrosde.org/">
+    <img src="https://raw.githubusercontent.com/openrosde/.github/main/profile/assets/robots/turtlebot3.svg" alt="Silhouette of the TurtleBot3" width="192" height="192">
+  </a>
+</p>
+
 # OpenRoSDE Platform TurtleBot3
 
 The Robotis TurtleBot3 (Waffle Pi) platforms of [OpenRoSDE](https://github.com/openrosde/openrosde), read "Open Robotic SDE", the open-source Software Development Environment for collaborative robotics research maintained by [Coarobo GK](https://coarobo.com/): `turtlebot3-ros1` on ROS 1 Noetic, and `turtlebot3-ros2` on ROS 2 Lyrical beside it.
