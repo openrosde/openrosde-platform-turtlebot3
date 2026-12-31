@@ -26,4 +26,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 - On ROS 2, the robot turns to its final heading in Nav2, where it could wait close to its target until the goal failed (#4).
 - On ROS 1, the example behavior drives to waypoints inside the map (#4).
 
-[Unreleased]: https://github.com/openrosde/openrosde-platform-turtlebot3/commits/dev
+## [3.1.0] - 2026-12-31
+
+The first version of the TurtleBot3 in its own repository.
+It goes with the core 3.1 of OpenRoSDE.
+
+### Added
+
+- The platforms `turtlebot3` on ROS 1 Noetic and `turtlebot3-ros2` on ROS 2 Lyrical run the Robotis TurtleBot3 (Waffle Pi), with navigation and Gazebo.
+
+[Unreleased]: https://github.com/openrosde/openrosde-platform-turtlebot3/compare/v3.1.0...dev
+[3.1.0]: https://github.com/openrosde/openrosde-platform-turtlebot3/releases/tag/v3.1.0
