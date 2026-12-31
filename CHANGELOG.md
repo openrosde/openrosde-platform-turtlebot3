@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/),
 
 ## [Unreleased]
 
+## [4.0.0-beta.1] - 2026-12-31
+
+Version 4 of the TurtleBot3 follows the new names of OpenRoSDE, and corrects its example behaviors.
+It goes with the core 4.0 of OpenRoSDE.
+It is a beta, since this version has never run on a real TurtleBot3, so keep a person beside the robot, with its emergency stop at hand, for its first motions.
+On ROS 2 it is experimental, and has run in simulation only.
+
 ### Added
 
 - On ROS 2, an example behavior of FlexBE loops between two waypoints (#4).
@@ -35,5 +42,6 @@ It goes with the core 3.1 of OpenRoSDE.
 
 - The platforms `turtlebot3` on ROS 1 Noetic and `turtlebot3-ros2` on ROS 2 Lyrical run the Robotis TurtleBot3 (Waffle Pi), with navigation and Gazebo.
 
-[Unreleased]: https://github.com/openrosde/openrosde-platform-turtlebot3/compare/v3.1.0...dev
+[Unreleased]: https://github.com/openrosde/openrosde-platform-turtlebot3/compare/v4.0.0-beta.1...dev
+[4.0.0-beta.1]: https://github.com/openrosde/openrosde-platform-turtlebot3/compare/v3.1.0...v4.0.0-beta.1
 [3.1.0]: https://github.com/openrosde/openrosde-platform-turtlebot3/releases/tag/v3.1.0
