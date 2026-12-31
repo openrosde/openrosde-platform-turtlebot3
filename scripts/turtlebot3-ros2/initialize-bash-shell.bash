@@ -11,7 +11,3 @@
 # https://emanual.robotis.com/docs/en/platform/turtlebot3/quick-start/#set-turtlebot3-model-name-1
 export TURTLEBOT3_MODEL=waffle_pi
 export LDS_MODEL=LDS-01
-
-# Name the launch package of the platform, which both ROS name 'openrosde_turtlebot3_launch', rather than the name 'openrosde_turtlebot3-ros2_launch' that the core derives from the platform, which no ROS package may take.
-OPENROSDE_LAUNCH_PACKAGE=openrosde_turtlebot3_launch
-export OPENROSDE_LAUNCH_PACKAGE

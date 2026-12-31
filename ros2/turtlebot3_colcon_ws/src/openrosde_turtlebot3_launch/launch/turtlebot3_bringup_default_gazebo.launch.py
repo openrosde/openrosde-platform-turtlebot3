@@ -28,7 +28,7 @@ def generate_launch_description():
 
     return LaunchDescription([
         # Configure the Gazebo window and the initial position of the TurtleBot3 robot.
-        DeclareLaunchArgument('gui', default_value='true', description='Open the window of Gazebo, or else run its server alone with headless rendering'),
+        DeclareLaunchArgument('gui', default_value='true' if os.environ.get('DISPLAY') else 'false', description='Open the window of Gazebo, or else run its server alone with headless rendering, as on a machine without a screen'),
         DeclareLaunchArgument('x_pose', default_value='-2.0', description='Initial position of the robot along x'),
         DeclareLaunchArgument('y_pose', default_value='-0.5', description='Initial position of the robot along y'),
 

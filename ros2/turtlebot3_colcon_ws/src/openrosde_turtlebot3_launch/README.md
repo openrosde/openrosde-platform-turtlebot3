@@ -1,6 +1,6 @@
 # openrosde_turtlebot3_launch
 
-The `openrosde_turtlebot3_launch` package provides launch files for the Robotis TurtleBot3 platform on ROS 2, `turtlebot3-ros2`, beside the package of the same name in `ros/turtlebot3_catkin_ws/` for the platform on ROS 1.
+The `openrosde_turtlebot3_launch` package provides launch files for the Robotis TurtleBot3 platform on ROS 2, `turtlebot3-ros2`, beside the package of the same name in `ros1/turtlebot3_catkin_ws/` for the platform on ROS 1.
 
 - Maintainer: Lotfi El Hafi ([lotfi@coarobo.com](mailto:lotfi@coarobo.com)).
 - Author: Lotfi El Hafi ([lotfi@coarobo.com](mailto:lotfi@coarobo.com)).
@@ -18,12 +18,15 @@ ros2 launch openrosde_turtlebot3_launch turtlebot3_navigation_default_gazebo.lau
 To start the same Gazebo stack in the `tmux` session of the platform:
 
 ```shell
-bash ./RUN-TMUX-SESSION.bash #[docker-project] default-gazebo
+bash ./RUN-TMUX-SESSION.bash "${USER}" default-gazebo
 ```
 
 ## Real Robot
 
-Bring up the Robotis TurtleBot3 robot from the Ubuntu development machine, once its computer runs ROS 2:
+> [!WARNING]
+> **On ROS 2, this platform has run in the Gazebo simulation only, and never on a real TurtleBot3.**
+
+Bring up the robot of `OPENROSDE_ROBOT_HOSTNAME` from the Ubuntu development machine, once its computer runs ROS 2:
 
 ```shell
 bash ./BRINGUP-ROS-ROBOT.bash <robot-hostname> #[docker-project]

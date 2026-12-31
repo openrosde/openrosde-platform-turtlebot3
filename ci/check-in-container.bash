@@ -1,11 +1,11 @@
 #!/bin/bash
 
 # This script runs the checks of the TurtleBot3 platforms inside the container of a setup, as part of the CI of OpenRoSDE.
-# 'gitlab-ci/run-extension-checks.bash' of the core runs it once the workspaces of the setup are built and sourced, in the container that 'gitlab-ci/test-catkin-workspaces.bash' disconnected from every network.
+# 'ci/run-extension-checks.bash' of the core runs it once the workspaces of the setup are built and sourced, in the container that 'ci/test-ros-workspaces.bash' disconnected from every network.
 #
 # Usage: bash ./ci/check-in-container.bash <robot-setup>
 #
-# <robot-setup>: The setup that the CI tests, which activates this repository, such as 'turtlebot3' or 'turtlebot3-ros2'.
+# <robot-setup>: The setup that the CI tests, which activates this repository, such as 'turtlebot3-ros1' or 'turtlebot3-ros2'.
 
 ################################################################################
 
