@@ -3,7 +3,7 @@
 Platform-specific documentation for the Robotis [TurtleBot3 (Waffle Pi)](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/) on ROS 2 Lyrical Luth within OpenRoSDE, beside the platform `turtlebot3-ros1` of the same robot on ROS 1 Noetic, which [turtlebot3-ros1.md](turtlebot3-ros1.md) describes.
 
 > [!WARNING]
-> **On ROS 2, this platform has run in the Gazebo simulation only, and never on a real TurtleBot3.**
+> **On ROS 2, this platform is experimental: it has run in the Gazebo simulation only, and never on a real TurtleBot3.**
 
 ## 🔗 External Resources
 

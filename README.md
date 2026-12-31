@@ -25,7 +25,8 @@ It is an extension that OpenRoSDE finds by name once it is cloned into `extensio
 | `turtlebot3-ros2` | [Robotis TurtleBot3 (Waffle Pi)](https://emanual.robotis.com/docs/en/platform/turtlebot3/overview/) on ROS 2 | ROS 2 Lyrical | [docs/robot-platforms/turtlebot3-ros2.md](docs/robot-platforms/turtlebot3-ros2.md) |
 
 > [!WARNING]
-> **On ROS 2, this platform has run in the Gazebo simulation only, and never on a real TurtleBot3.**
+> **On ROS 2, this platform is experimental: it has run in the Gazebo simulation only, and never on a real TurtleBot3.**
+> The current version for ROS 1 has not run on a real TurtleBot3 either, so keep a person beside the robot, with its emergency stop at hand, for its first motions with it.
 
 ## 🚀 Quick Start
 
