@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- On ROS 2, an example behavior of FlexBE loops between two waypoints (#4).
+- On ROS 2, the simulation runs without a screen, such as over SSH (#4).
+
+### Changed
+
+- **Breaking:** The platform on ROS 1 is now `turtlebot3-ros1`, and its workspace moves from `ros/` to `ros1/` (#4).
+  Migration: update the core and this repository together, then run `bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3-ros1`, while the core still accepts the old name `turtlebot3` with a warning.
+- Every command that moves the real robot has a warning beside it, and `README.md` says what has run on real hardware so far (#4).
+
+### Removed
+
+- **Breaking:** The Terminator layouts are gone, since `RUN-TMUX-SESSION.bash` opens the same terminals (#4).
+
+### Fixed
+
+- On ROS 2, the robot turns to its final heading in Nav2, where it could wait close to its target until the goal failed (#4).
+- On ROS 1, the example behavior drives to waypoints inside the map (#4).
+
+[Unreleased]: https://github.com/openrosde/openrosde-platform-turtlebot3/commits/dev
