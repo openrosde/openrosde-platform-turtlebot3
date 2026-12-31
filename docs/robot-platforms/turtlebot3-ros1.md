@@ -25,7 +25,7 @@ Clone this platform into `extensions/` of the core of OpenRoSDE, then switch to 
 
 ```shell
 git clone https://github.com/openrosde/openrosde-platform-turtlebot3.git extensions/openrosde-platform-turtlebot3
-bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3
+bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3-ros1
 ```
 
 > [!NOTE]
@@ -34,8 +34,8 @@ bash ./SWITCH-ROBOT-PLATFORM.bash turtlebot3
 
 ## 🌐 Network Configuration
 
-This project is configured to use up to 3 Robotis TurtleBot3 (Waffle Pi) robots simultaneously.
-The robots use mDNS host names for network discovery.
+This platform reaches one Robotis TurtleBot3 (Waffle Pi), at `turtlebot3.local`.
+The robot uses an mDNS host name for network discovery.
 
 | Device | Host Name | Default Credentials |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ ssh pi@turtlebot3.local
 - Turn on the Robotis OpenCR board by pressing the power switch.
   The Raspberry Pi will boot automatically.
 - Wait for the Raspberry Pi to fully boot (approximately 30 seconds).
-  It will automatically connect to known Wi-Fi networks and start the ROS nodes.
+  It will automatically connect to known Wi-Fi networks.
 
 ## 🛠️ Robot Setup
 
@@ -176,10 +176,16 @@ These configurations are only necessary for a new robot or after a factory reset
 
 ## 📡 ROS Communication
 
-You can bring up the Robotis TurtleBot3 (Waffle Pi) robots by executing the following script on the Ubuntu development machine:
+> [!WARNING]
+> The bringup starts the driver of the wheels on the robot, which then follows every velocity command, so put the robot on the floor and stay beside it.
+
+Set `OPENROSDE_ROS1_CLIENT_IP` in `.env.custom` to the IP address of the Ubuntu development machine on the network of the robot, and keep `OPENROSDE_ROS_REMOTE_HOSTNAME=localhost`.
+Without it, the nodes of the Docker container announce the address of `docker0`, which the robot cannot reach, so the robot shows in RViz but receives no velocity command.
+The nodes of the robot need the ROS master, which runs on the Ubuntu development machine, so start it first, such as with `roscore` in the Docker container.
+You can then bring up the Robotis TurtleBot3 (Waffle Pi) by executing the following script on the Ubuntu development machine, with its host name as in `ROS_MASTER_URI` above:
 
 ```shell
-bash ./BRINGUP-ROS-ROBOT.bash <rosmaster-hostname> #[docker-project]
+bash ./BRINGUP-ROS-ROBOT.bash <rosmaster-hostname>.local #[docker-project]
 ```
 
 Alternatively, you can use the Gazebo simulator to test without a physical robot:
@@ -195,6 +201,8 @@ To start the navigation stack:
 ```shell
 roslaunch openrosde_turtlebot3_launch turtlebot3_navigation_default_gazebo.launch
 ```
+
+Start the navigation or the mapping, and never both, since each publishes a map of its own on `/map` and a transform of its own from `map` to `odom`.
 
 ### 🗺️ Mapping
 
@@ -241,3 +249,6 @@ roslaunch openrosde_launch flexbe_app_default.launch
 ```
 
 Load the `TurtleBot3 Example Behavior` behavior in the FlexBE App and press **Start**.
+
+> [!WARNING]
+> The behavior drives the robot as soon as it starts, to fixed positions of the simulated world, so never start it with another map, and start it on the real robot only with a person beside it.
